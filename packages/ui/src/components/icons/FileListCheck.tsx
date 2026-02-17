@@ -16,5 +16,5 @@ export const [FileListCheck, AnimatedFileListCheck] = createIcon({
       </G>
     </Svg>
   ),
-  defaultFill: '#FC74FE',
+  defaultFill: '#00FFFF',
 })

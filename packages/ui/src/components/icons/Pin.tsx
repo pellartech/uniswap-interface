@@ -27,5 +27,5 @@ export const [Pin, AnimatedPin] = createIcon({
       </Defs>
     </Svg>
   ),
-  defaultFill: '#FC72FF',
+  defaultFill: '#00FFFF',
 })

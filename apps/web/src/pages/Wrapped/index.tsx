@@ -67,7 +67,7 @@ export default function Wrapped() {
         maxHeight={`calc(100% - ${INTERFACE_NAV_HEIGHT}px)`}
         maxWidth={1200}
         aspectRatio={hasWallet ? (isLandscape ? '3/2' : '9/16') : undefined}
-        backgroundColor="#361A37"
+        backgroundColor="#0A2E2E"
         borderRadius={48}
         alignItems="center"
         justifyContent="center"

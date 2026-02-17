@@ -172,8 +172,8 @@ type LogolessColorSchemes = {
 const logolessColorSchemes: LogolessColorSchemes = {
   // TODO (MOB-2417): update the colors in the global colors file to these and pull from there
   [LOGOLESS_COLORS.PINK]: {
-    light: { foreground: '#FC74FE', background: '#FEF4FF' },
-    dark: { foreground: '#FC74FE', background: '#361A37' },
+    light: { foreground: '#00FFFF', background: '#F0FFFF' },
+    dark: { foreground: '#00FFFF', background: '#0A2E2E' },
   },
   [LOGOLESS_COLORS.ORANGE]: {
     light: { foreground: '#FF7715', background: '#FFF2F1' },

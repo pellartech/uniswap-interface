@@ -19,5 +19,5 @@ export const [SearchFilled, AnimatedSearchFilled] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#F50DB4',
+  defaultFill: '#00CCCC',
 })

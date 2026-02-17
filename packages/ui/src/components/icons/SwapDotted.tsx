@@ -15,5 +15,5 @@ export const [SwapDotted, AnimatedSwapDotted] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FEF4FF',
+  defaultFill: '#F0FFFF',
 })

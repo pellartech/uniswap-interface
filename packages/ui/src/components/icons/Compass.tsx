@@ -13,5 +13,5 @@ export const [Compass, AnimatedCompass] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FF37C7',
+  defaultFill: '#00DDDD',
 })

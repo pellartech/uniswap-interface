@@ -13,5 +13,5 @@ export const [PencilDetailed, AnimatedPencilDetailed] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FC72FF',
+  defaultFill: '#00FFFF',
 })
