@@ -6,6 +6,7 @@ import { TokenDetailsPageSkeleton } from 'components/Tokens/TokenDetails/Skeleto
 import { NATIVE_CHAIN_ID } from 'constants/tokens'
 import { useActiveAddresses } from 'features/accounts/store/hooks'
 import { useSrcColor } from 'hooks/useColor'
+import { useLightLinkTokenQuery } from 'hooks/useLightLinkTokenQuery'
 import { ExploreTab } from 'pages/Explore/constants'
 import { useDynamicMetatags } from 'pages/metatags'
 import { LoadedTDPContext, MultiChainMap, PendingTDPContext, TDPProvider } from 'pages/TokenDetails/TDPContext'
@@ -79,24 +80,46 @@ function useCreateTDPContext(): PendingTDPContext | LoadedTDPContext {
   }
 
   const currencyChainInfo = getChainInfo(useChainIdFromUrlParam() ?? UniverseChainId.Mainnet)
+  const isLightLink = currencyChainInfo.id === UniverseChainId.LightLink
 
   const isNative = tokenAddress === NATIVE_CHAIN_ID
 
   const tokenDBAddress = isNative ? getNativeTokenDBAddress(currencyChainInfo.backendChain.chain) : tokenAddress
 
+  // Standard GraphQL query (skipped for LightLink)
   const tokenQuery = GraphQLApi.useTokenWebQuery({
     variables: { address: tokenDBAddress, chain: currencyChainInfo.backendChain.chain },
     errorPolicy: 'all',
+    skip: isLightLink,
   })
+
+  // LightLink subgraph fallback
+  const lightLinkResult = useLightLinkTokenQuery(isLightLink ? tokenAddress : undefined)
+
+  // Merge: for LightLink, overlay subgraph data onto tokenQuery shape
+  const effectiveTokenQuery = useMemo(() => {
+    if (!isLightLink) return tokenQuery
+    // Create a compatible object that looks like an Apollo QueryResult
+    return {
+      ...tokenQuery,
+      data: lightLinkResult.data as GraphQLApi.TokenWebQuery | undefined,
+      loading: lightLinkResult.loading,
+      error: lightLinkResult.error as any,
+    }
+  }, [isLightLink, tokenQuery, lightLinkResult.data, lightLinkResult.loading, lightLinkResult.error])
+
   const currency = useMemo(() => {
     if (isNative) {
       return nativeOnChain(currencyChainInfo.id)
+    }
+    if (isLightLink) {
+      return lightLinkResult.currency
     }
     if (tokenQuery.data?.token) {
       return gqlToCurrency(tokenQuery.data.token)
     }
     return undefined
-  }, [tokenQuery.data?.token, isNative, currencyChainInfo.id])
+  }, [tokenQuery.data?.token, isNative, currencyChainInfo.id, isLightLink, lightLinkResult.currency])
 
   const chartState = useCreateTDPChartState(tokenDBAddress, currencyChainInfo.backendChain.chain)
 
@@ -106,7 +129,7 @@ function useCreateTDPContext(): PendingTDPContext | LoadedTDPContext {
   const colors = useSporeColors()
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   const { preloadedLogoSrc } = (useLocation().state as { preloadedLogoSrc?: string }) ?? {}
-  const extractedColorSrc = tokenQuery.data?.token?.project?.logoUrl ?? preloadedLogoSrc
+  const extractedColorSrc = effectiveTokenQuery.data?.token?.project?.logoUrl ?? preloadedLogoSrc
   const tokenColor =
     useSrcColor({
       src: extractedColorSrc,
@@ -121,7 +144,7 @@ function useCreateTDPContext(): PendingTDPContext | LoadedTDPContext {
       currencyChainId: currencyChainInfo.id,
       // `currency.address` is checksummed, whereas the `tokenAddress` url param may not be
       address: (currency?.isNative ? NATIVE_CHAIN_ID : currency?.address) ?? tokenAddress,
-      tokenQuery,
+      tokenQuery: effectiveTokenQuery as any,
       chartState,
       multiChainMap,
       tokenColor,
@@ -131,7 +154,7 @@ function useCreateTDPContext(): PendingTDPContext | LoadedTDPContext {
     currencyChainInfo.backendChain.chain,
     currencyChainInfo.id,
     tokenAddress,
-    tokenQuery,
+    effectiveTokenQuery,
     chartState,
     multiChainMap,
     tokenColor,
