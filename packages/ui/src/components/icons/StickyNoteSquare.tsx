@@ -13,5 +13,5 @@ export const [StickyNoteSquare, AnimatedStickyNoteSquare] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FC74FE',
+  defaultFill: '#00FFFF',
 })

@@ -7,7 +7,7 @@ import { Unichain } from 'ui/src/components/icons/Unichain'
 import { opacify } from 'ui/src/theme'
 import { uniswapUrls } from 'uniswap/src/constants/urls'
 
-const primary = '#F50DB4'
+const primary = '#00CCCC'
 
 export function UnichainCard() {
   const { t } = useTranslation()

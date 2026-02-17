@@ -13,5 +13,5 @@ export const [Unichain, AnimatedUnichain] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#F50DB4',
+  defaultFill: '#00CCCC',
 })

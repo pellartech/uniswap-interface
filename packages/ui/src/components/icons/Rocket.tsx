@@ -13,5 +13,5 @@ export const [Rocket, AnimatedRocket] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FF37C7',
+  defaultFill: '#00DDDD',
 })

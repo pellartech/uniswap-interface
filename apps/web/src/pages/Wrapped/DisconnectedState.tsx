@@ -33,7 +33,7 @@ const GlowEffect = styled(Flex, {
   bottom: 0,
   width: '100%',
   height: 30,
-  background: '#fc74fe',
+  background: '#00FFFF',
   filter: 'blur(90px)',
   opacity: 0.4,
 })

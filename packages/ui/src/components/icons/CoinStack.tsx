@@ -49,5 +49,5 @@ export const [CoinStack, AnimatedCoinStack] = createIcon({
       />
     </Svg>
   ),
-  defaultFill: '#FF37C7',
+  defaultFill: '#00DDDD',
 })
